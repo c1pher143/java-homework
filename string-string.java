@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class StringUtil {
     private static final String TEXT = "We are living in an yellow submarine. We don't have anything";
     //method 1
@@ -5,7 +7,7 @@ public class StringUtil {
         return a + b;
     } 
     public static String method(int a, int b, String c) {
-        return a + b + c;
+        return "" + a + b + c;
     }
     public static String method(String a, int b, String c) {
         return a + b + c;
@@ -22,7 +24,7 @@ public class StringUtil {
         return new StringBuilder(text).reverse().toString();
     }
     //method 4
-    public static int method4(String line, String token) {
+    public static int countSubString(String line, String token) {
         if (line == null || token == null || token.isEmpty()) {
             return 0;
         }
@@ -45,6 +47,22 @@ public class StringUtil {
             a.setCharAt(i, Character.toUpperCase(a.charAt(i)));
         }
         return a.toString();
+    }
+    //method 6
+    public static void method6() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter text: ");
+        String input = scanner.nextLine();
+        if (input.length() > 20) {
+            input = input.substring(0, 20);
+        } else {
+            StringBuilder sb = new StringBuilder(input);
+            while (sb.length() < 20) {
+                sb.append("*");
+            }
+            input = sb.toString();
+        }
+        System.out.println(input);
     }
     //method 7 (string)
     public static String removeString(String text) {
@@ -80,7 +98,7 @@ public class StringUtil {
         return text.indexOf(c);
     }
     //method 11 (String)
-    public static void method11(String line, int n) {
+    public static void printSubLine(String line, int n) {
     if (n < 0 || n >= line.length()) {
     System.out.println("Index out of range");
     return;
@@ -88,7 +106,7 @@ public class StringUtil {
     System.out.println(line.substring(0, n + 1));
     }
      //method 11 (builder)
-     public static void method11(StringBuilder line, int n) {
+     public static void printSubLine(StringBuilder line, int n) {
      if ( n < 0 || n >= line.length()) {
      System.out.println("Index out of range");
      return;
@@ -118,16 +136,17 @@ System.out.println(method("1", 2, "hello"));
 System.out.println(method("hello", 1, 2, "world"));
 method("We are living in");
 System.out.println(reverse("sample"));
-System.out.println(method4(TEXT, "in"));
+System.out.println(countSubString(TEXT, "in"));
 System.out.println(method5_1(TEXT));
 System.out.println(method5_2(TEXT));
+method6();
 System.out.println(removeString(TEXT));
 System.out.println(removeBuilder(TEXT));
 System.out.println(replace2(TEXT));
 System.out.println(method9(TEXT));
-System.out.println(method10(TEXT, "a"));
-method11("We are living", 4);
-method11(new StringBuilder("We are living"), 4);
+System.out.println("index " + method10(TEXT, "a"));
+printSubLine("We are living", 4);
+printSubLine(new StringBuilder("We are living"), 4);
 System.out.println(method12(null));
 System.out.println(method12(""));
 System.out.println(method12("hello"));
